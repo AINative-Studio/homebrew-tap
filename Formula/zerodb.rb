@@ -1,8 +1,8 @@
 class Zerodb < Formula
   desc "Local database with tables, files, vector search and agent memory"
   homepage "https://ainative.studio"
-  url "https://files.pythonhosted.org/packages/99/67/172e4e6f671b7c3bf7e163c2f286d929ab49082be9154e420fe7d689cc08/zerodb_local-0.3.3.tar.gz"
-  sha256 "d6e746b202b4d4795a5a606e0c48f6cdec0b2b751b8db0ac315835160d58d6fe"
+  url "https://files.pythonhosted.org/packages/4b/98/a76a6a7391107f03afa2f7d49d348d4079a3d719c12511e707b06a7df263/zerodb_local-0.3.4.tar.gz"
+  sha256 "5187159fe25c4937b70199dc800414a2f06fbe5435b3464a847cab0bb464a4ea"
   license "MIT"
 
   depends_on "python@3.13"
