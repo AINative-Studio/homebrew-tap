@@ -91,7 +91,8 @@ class Zerodb < Formula
 
   def install
     (libexec/"constraints.txt").write CONSTRAINTS
-    (bin/"zerodb").write <<~SH
+    # Not "zerodb": the zerodb-cli package from PyPI installs that command.
+    (bin/"zerodb-local").write <<~SH
       #!/bin/bash
       exec "#{opt_libexec}/venv/bin/zerodb" "$@"
     SH
@@ -112,7 +113,7 @@ class Zerodb < Formula
   end
 
   service do
-    run [opt_bin/"zerodb", "serve"]
+    run [opt_bin/"zerodb-local", "serve"]
     keep_alive true
     log_path var/"log/zerodb.log"
     error_log_path var/"log/zerodb.log"
@@ -121,7 +122,7 @@ class Zerodb < Formula
   def caveats
     <<~EOS
       Start ZeroDB:
-        zerodb serve
+        zerodb-local serve
       Or keep it running in the background:
         brew services start zerodb
 
@@ -132,7 +133,7 @@ class Zerodb < Formula
 
   test do
     port = free_port
-    pid = spawn bin/"zerodb", "serve", "--port", port.to_s, "--data-dir", testpath/"data"
+    pid = spawn bin/"zerodb-local", "serve", "--port", port.to_s, "--data-dir", testpath/"data"
     sleep 15
     post = "curl -sf -X POST -H 'Content-Type: application/json'"
     url = "http://127.0.0.1:#{port}/v1/projects"
