@@ -102,7 +102,7 @@ class Zerodb < Formula
   def post_install
     venv = libexec/"venv"
     rm_r(venv) if venv.exist?
-    system Formula["python@3.13"].opt_bin/"python3.13", "-m", "venv", venv
+    system formula_opt_bin("python@3.13")/"python3.13", "-m", "venv", venv
 
     pip = [venv/"bin/python", "-m", "pip", "install", "--no-cache-dir", "--disable-pip-version-check",
            "--constraint", libexec/"constraints.txt"]
