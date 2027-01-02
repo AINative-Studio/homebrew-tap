@@ -7,6 +7,11 @@ class Zerodb < Formula
 
   depends_on "python@3.13"
 
+  livecheck do
+    url :stable
+    regex(/zerodb[._-]local[._-]v?(\d+(?:\.\d+)+)\.tar\.gz/i)
+  end
+
   on_macos do
     # PyTorch, which vector search needs, is no longer published for Intel Macs.
     depends_on arch: :arm64

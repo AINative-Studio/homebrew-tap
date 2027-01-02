@@ -8,6 +8,11 @@ class Cody < Formula
 
   depends_on "node"
 
+  livecheck do
+    url "https://registry.npmjs.org/@ainative/cody-cli"
+    strategy :npm
+  end
+
   def install
     # Copy extracted package into libexec so npm install runs from the real path,
     # not a temp file: symlink that Homebrew deletes after extraction.
