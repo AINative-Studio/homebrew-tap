@@ -5,6 +5,11 @@ class Zerodb < Formula
   sha256 "5187159fe25c4937b70199dc800414a2f06fbe5435b3464a847cab0bb464a4ea"
   license "MIT"
 
+  livecheck do
+    url :stable
+    regex(/zerodb[._-]local[._-]v?(\d+(?:\.\d+)+)\.t/i)
+  end
+
   depends_on "python@3.13"
 
   on_macos do

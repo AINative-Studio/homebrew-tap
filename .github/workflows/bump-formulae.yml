@@ -1,0 +1,39 @@
+name: Bump outdated formulae
+
+# core#13698: cody.rb drifted for months (shipped 0.8.27 while npm was on
+# 0.12.90) because nothing in this tap ever checked for new upstream
+# releases. This runs Homebrew's own livecheck against every formula on a
+# schedule and opens a PR for anything out of date, using the `livecheck`
+# blocks added to zerodb.rb and cody.rb in the same change.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Weekly, Monday 09:00 UTC
+  workflow_dispatch: {}
+
+jobs:
+  bump:
+    runs-on: macos-latest
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@master
+
+      - uses: actions/checkout@v5
+        with:
+          path: ${{ steps.set-up-homebrew.outputs.repository-path }}
+
+      - name: Run brew bump-formula-pr for outdated formulae
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          brew update
+          brew tap-new --no-git ainative-studio/tap || true
+          for formula in zerodb cody; do
+            if brew livecheck --tap=ainative-studio/tap --json "$formula" | \
+                 jq -e '.[0].status == "needs_bump"' > /dev/null 2>&1; then
+              brew bump-formula-pr --no-browse "ainative-studio/tap/$formula" || \
+                echo "::warning::bump-formula-pr failed or PR already open for $formula"
+            else
+              echo "$formula is up to date"
+            fi
+          done
