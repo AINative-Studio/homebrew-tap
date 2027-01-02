@@ -5,12 +5,12 @@ class Zerodb < Formula
   sha256 "5187159fe25c4937b70199dc800414a2f06fbe5435b3464a847cab0bb464a4ea"
   license "MIT"
 
-  depends_on "python@3.13"
-
   livecheck do
     url :stable
-    regex(/zerodb[._-]local[._-]v?(\d+(?:\.\d+)+)\.tar\.gz/i)
+    regex(/zerodb[._-]local[._-]v?(\d+(?:\.\d+)+)\.t/i)
   end
+
+  depends_on "python@3.13"
 
   on_macos do
     # PyTorch, which vector search needs, is no longer published for Intel Macs.

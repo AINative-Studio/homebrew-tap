@@ -6,12 +6,12 @@ class Cody < Formula
   sha256 "48775dd5189dc48b4145090793c081af36519a9c035fa48115a7c50cd948e6a5"
   license :cannot_represent
 
-  depends_on "node"
-
   livecheck do
     url "https://registry.npmjs.org/@ainative/cody-cli"
     strategy :npm
   end
+
+  depends_on "node"
 
   def install
     # Copy extracted package into libexec so npm install runs from the real path,
